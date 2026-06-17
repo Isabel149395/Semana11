@@ -1,0 +1,26 @@
+{% extends 'catalogo/base.html' %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block contenido %}
+    <h1>{{ titulo|title }}</h1>
+
+    {% if productos %}
+        <ul>
+        {% for producto in productos %}
+            <li>
+                <strong>{{ producto.nombre|title }}</strong>
+                &mdash; S/ {{ producto.precio }}
+                <em>(agregado el {{ producto.creado|date:"d/m/Y" }})</em>
+                {% if producto.stock > 0 %}
+                    <span class="disponible">&#10004; Disponible ({{ producto.stock }})</span>
+                {% else %}
+                    <span class="agotado">Agotado</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay productos disponibles.</p>
+    {% endif %}
+{% endblock %}

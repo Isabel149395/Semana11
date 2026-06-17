@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Tienda{% endblock %}</title>
+    <style>
+        body { font-family: system-ui, Arial, sans-serif; max-width: 800px;
+               margin: 0 auto; padding: 1.5rem; color: #1a1a1a; }
+        header nav a { margin-right: 1rem; text-decoration: none; color: #0a5; }
+        header { border-bottom: 1px solid #ddd; padding-bottom: .5rem; margin-bottom: 1rem; }
+        footer { border-top: 1px solid #ddd; margin-top: 2rem; padding-top: .5rem;
+                 font-size: .85rem; color: #777; }
+        li { margin-bottom: .5rem; }
+        .agotado { color: #c00; }
+        .disponible { color: #0a5; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{% url 'catalogo:home' %}">Inicio</a>
+            <a href="{% url 'catalogo:lista' %}">Catálogo</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block contenido %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; {% now "Y" %} Tienda Django &mdash; Práctica Semana 11</p>
+    </footer>
+</body>
+</html>
